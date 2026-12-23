@@ -1,17 +1,1 @@
-{
-  "name": "OFFDAY · Leave Planner",
-  "short_name": "OFFDAY",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#12072d",
-  "theme_color": "#24105b",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
-}
+{"name":"OFFDAY · Leave Planner","short_name":"OFFDAY","start_url":"./","scope":"./","display":"standalone","background_color":"#f7f9f6","theme_color":"#10213c","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
