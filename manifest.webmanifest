@@ -1,23 +1,41 @@
 {
   "name": "OFFDAY",
   "short_name": "OFFDAY",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/Leave-Tracker/",
+  "scope": "/Leave-Tracker/",
   "display": "standalone",
   "background_color": "#f7f9f6",
   "theme_color": "#101d36",
   "icons": [
     {
-      "src": "./icon-192.png?v=16",
+      "src": "/Leave-Tracker/icon-192.png?v=19",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png?v=16",
+      "src": "/Leave-Tracker/icon-192.png?v=19",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/Leave-Tracker/icon-512.png?v=19",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/Leave-Tracker/icon-512.png?v=19",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
+  ],
+  "id": "/Leave-Tracker/",
+  "description": "A personal leave planner to organise annual leave, public holidays and time off.",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
   ]
 }
