@@ -64,6 +64,12 @@ body{background:#f8f9f6}
 .monthevent strong{font-size:11px;text-align:right;font-weight:650}
 .monthempty{padding:20px 0;color:var(--muted);font-size:12px}
 @media(min-width:760px){#home .hero{padding:28px}#home .hero h1{font-size:34px}#home .balance-num{font-size:64px}}
+
+/* Centered modal presentation on phones and desktop */
+.modalback{align-items:center!important;justify-content:center;padding:18px 16px;box-sizing:border-box}
+.modal{width:min(520px,100%);max-height:min(78dvh,720px);overflow-y:auto;border-radius:24px!important;padding:24px 20px 22px!important;box-shadow:0 22px 70px #07132635;animation:offdayModalIn .22s ease-out}
+@keyframes offdayModalIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:420px){.modalback{padding:18px 16px}.modal{width:100%;border-radius:24px!important;padding:23px 19px 20px!important}}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="mark"><span>O</span><i></i></div><div><b>OFFDAY</b><small>Your leave, better planned.</small></div></div><button class="roundbtn" id="settings" aria-label="Settings">⚙</button></header>
 <main>
