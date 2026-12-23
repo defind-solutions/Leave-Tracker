@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "2027 Leave Dashboard \u2013 Brunei",
+  "short_name": "Leave 2027",
+  "description": "Interactive Brunei 2027 leave balance, leave plan and school/public holiday dashboard.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef2ef",
+  "theme_color": "#267a59",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
