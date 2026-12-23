@@ -108,6 +108,55 @@
 @media(max-width:390px){#year{padding-left:2px;padding-right:2px}#year .yeargrid{gap:10px}#year .monthtile{min-height:132px;padding:14px 11px;border-radius:20px}#year .monthtile .monthbig strong{font-size:46px}}
 @media(prefers-reduced-motion:reduce){#year .monthtile{transition:none}}
 
+
+/* OFFDAY live clock — typography-only treatment */
+.local-clock{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  color:#14243e!important;
+  text-align:left!important;
+  padding:8px 0 8px 12px!important;
+  min-height:0!important;
+}
+.local-clock:before,.local-clock:after{display:none!important;content:none!important}
+.local-clock .clock-orbit{display:none!important}
+.local-clock .clock-label{
+  color:#668c7b!important;font-size:8px!important;font-weight:850!important;
+  letter-spacing:2px!important;text-shadow:none!important
+}
+.local-clock .clock-label i{background:#7bc99a!important;box-shadow:0 0 0 4px #7bc99a25!important}
+.local-clock .clock-day{
+  margin-top:13px!important;color:#14243e!important;
+  font-family:'Outfit',sans-serif!important;font-size:clamp(18px,3.4vw,27px)!important;
+  font-weight:800!important;letter-spacing:2.2px!important;line-height:1.05!important;
+  text-shadow:none!important
+}
+.local-clock .clock-time{
+  margin-top:8px!important;color:#193653!important;
+  font-family:'Outfit',sans-serif!important;font-size:clamp(23px,4vw,34px)!important;
+  font-weight:650!important;letter-spacing:1.1px!important;line-height:1!important;
+  text-shadow:none!important
+}
+.local-clock .clock-date{
+  margin-top:9px!important;color:#68788b!important;font-size:10px!important;
+  font-weight:650!important;text-shadow:none!important
+}
+.local-clock .clock-zone{
+  margin-top:8px!important;color:#8291a0!important;font-size:7px!important;
+  font-weight:850!important;letter-spacing:1.5px!important
+}
+.local-clock .clock-zone span{color:#78b894!important}
+@media(max-width:600px){
+ .local-clock{width:45%!important;padding-left:4px!important}
+ .local-clock .clock-label{font-size:6px!important;letter-spacing:1px!important}
+ .local-clock .clock-day{font-size:clamp(15px,4vw,21px)!important;letter-spacing:1.1px!important}
+ .local-clock .clock-time{font-size:clamp(20px,5vw,27px)!important;letter-spacing:.4px!important}
+ .local-clock .clock-date{font-size:8px!important}
+ .local-clock .clock-zone{font-size:6px!important;letter-spacing:.8px!important}
+}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="mark" aria-label="OFFDAY"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="7" fill="#f5f8f2"/><path d="M7 17a7 7 0 0 1 7-7h20a7 7 0 0 1 7 7v4H7z" fill="#c3ff67"/><path d="M15 6v9M33 6v9" stroke="#f5f8f2" stroke-width="4" stroke-linecap="round"/><path d="M16 28h5m6 0h5M16 34h5" stroke="#6b8291" stroke-width="3" stroke-linecap="round"/><rect x="26" y="30" width="9" height="8" rx="2" fill="#c3ff67"/></svg></div><div><b>OFFDAY</b><small>Your leave, better planned.</small></div></div><div style="display:flex;align-items:center;gap:8px"><select id="yearSelect" aria-label="Planning year" style="width:auto;min-width:88px;margin:0;padding:9px 10px;border-radius:22px;font-weight:800;background:#fff;border:1px solid var(--line);color:var(--ink)"></select><button class="roundbtn" id="settings" aria-label="Settings">⚙</button></div></header>
 <main>
