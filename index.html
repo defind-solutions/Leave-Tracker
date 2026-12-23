@@ -110,6 +110,37 @@ body{background:#f8f9f6}
 .homefoot-row i{width:1px;height:17px;background:var(--line);margin:0 7px -4px}
 @media(min-width:760px){#home .hero{padding:32px 35px}#home .hero h1{font-size:48px}#home .herofoot{max-width:600px}#home .statgrid{max-width:760px}#home .oilstrip{max-width:760px}}
 @media(max-width:420px){#home .hero{padding:22px 19px 20px}#home .hero h1{font-size:33px}#home .balance-num{font-size:70px}#home .ring{width:82px;height:82px}#home .stat b{font-size:24px}#home .stat{padding-left:7px;padding-right:7px}}
+
+/* Home dashboard finishing pass */
+#home .hero{position:relative;isolation:isolate;background:linear-gradient(128deg,#101d36 0%,#1b3555 58%,#155b5b 115%);border-radius:29px;box-shadow:0 16px 34px #172b451c}
+#home .hero:after{display:block;content:"";position:absolute;z-index:-1;width:210px;height:210px;border:1px solid #ffffff16;border-radius:50%;right:-92px;bottom:-160px;box-shadow:0 0 0 24px #ffffff06,0 0 0 48px #ffffff04}
+#home .hero h1{font-size:clamp(35px,7.4vw,46px);max-width:410px;letter-spacing:-1.9px}
+#home .hero p{font-size:12px;max-width:300px}
+#home .herofoot{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px}
+#home .balance-num{font-size:clamp(72px,17vw,88px)}
+#home .ring{width:92px;height:92px}
+#home .statgrid{margin-top:16px}
+#home .stat b{font-size:28px}
+#home .oilstrip{margin-top:13px;border-radius:17px;padding:13px 14px;background:linear-gradient(100deg,#edf5e7,#f3f6ed)}
+#home .oilcopy b{font-size:12px}
+#home .oilvalue strong{font-size:22px}
+#home .sectionhead{margin-top:29px}
+#home .homefoot{margin-top:23px;padding:15px 2px 5px;border-top:1px solid var(--line)}
+#home .homefoot-row{gap:7px}
+#home .homefoot-row b{font-size:21px}
+#home .homefoot-row span{font-size:10px}
+#home .homefoot-row i{margin-left:10px;margin-right:10px}
+#year .yeargrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 13px}
+#year .monthtile{padding:15px 8px 13px;min-height:132px;border-bottom:1px solid var(--line)}
+#year .monthtile strong{font-size:24px;margin:9px 0 3px}
+#year .monthtile small{font-size:9px}
+#year .monthhint{font-size:8px}
+#calendar #calendarlist{background:transparent;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 2px}
+#calendar .event{padding:14px 3px}
+#calendar .eventdate{font-size:10px;flex-basis:92px}
+#calendar .eventname{font-size:12px}
+#calendar .eventtag{font-size:8px}
+@media(max-width:420px){#home .hero{padding:23px 20px 21px}#home .hero h1{font-size:35px}#home .balance-num{font-size:72px}#home .ring{width:86px;height:86px}#home .stat b{font-size:25px}}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="mark"><span>O</span><i></i></div><div><b>OFFDAY</b><small>Your leave, better planned.</small></div></div><div style="display:flex;align-items:center;gap:8px"><select id="yearSelect" aria-label="Planning year" style="width:auto;min-width:88px;margin:0;padding:9px 10px;border-radius:22px;font-weight:800;background:#fff;border:1px solid var(--line);color:var(--ink)"></select><button class="roundbtn" id="settings" aria-label="Settings">⚙</button></div></header>
 <main>
@@ -147,8 +178,7 @@ function initYearSelect(){let now=new Date().getFullYear(),years=new Set([2027,.
 function changeYear(y){year=+y;data();initYearSelect();render();$("heroEyebrow").textContent="YOUR "+year+" LEAVE PLAN";$("heroYear").textContent=year+" · YOUR YEAR";document.title="OFFDAY · "+year}
 function render(){let d=data(),rows=d.rows;rows.sort((a,b)=>a[0].localeCompare(b[0]));let total=rows.reduce((n,p)=>n+days(...p),0),available=d.carry+d.ent,pct=available?Math.round(total/available*100):0,remaining=available-total,oil=oilTotals();$("remaining").textContent=remaining;$("planned").textContent=total;$("available").textContent=available;$("count").textContent=rows.length;$("oilBalance").textContent=oil.balance;$("pct").textContent=pct+"%";$("ring").style.background="conic-gradient(var(--green) "+pct+"%,#ffffff20 0)";$("leaveSummary").textContent=rows.length+" periods · "+total+" working days planned";
 let today=new Date();today.setHours(0,0,0,0);let next=rows.find(p=>new Date(p[1]+"T23:59:59")>=today);if(next){let start=new Date(next[0]+"T12:00:00"),diff=Math.max(0,Math.ceil((start-today)/86400000));$("nextcard").innerHTML='<div class="nextcard"><div class="datebadge"><b>'+start.getDate()+'</b><small>'+start.toLocaleDateString("en-GB",{month:"short"})+'</small></div><div class="nexttext"><b>'+fmt(next[0],true)+(next[0]===next[1]?"":" – "+fmt(next[1],true))+'</b><small>'+days(...next)+' working days · '+(Math.max(0,(new Date(next[1]+"T12:00:00")-start)/86400000+1))+' calendar days</small></div><div class="countdown"><b>'+diff+'</b><small>DAYS TO GO</small></div></div>'}else $("nextcard").innerHTML='<div class="empty">No upcoming leave. Add a break when you are ready.</div>';
-let longest=rows.reduce((best,p)=>Math.max(best,days(...p)),0),usedMonths=monthTotals().filter(x=>x>0).length;$("homeUsedMonths").textContent=usedMonths;$("homeRemaining").textContent=remaining;$("insights").innerHTML='<div class="insight"><small>Longest planned break</small><b>'+longest+' days</b><span>working days</span></div><div class="insight"><small>Leave spread</small><b>'+usedMonths+' months</b><span>with planned time off</span></div><div class="insight"><small>Allowance used</small><b>'+pct+'%</b><span>of '+available+' days</span></div><div class="insight"><small>Still available</small><b>'+remaining+' days</b><span>unallocated balance</span></div>';
-let monthly=monthTotals(),max=Math.max(1,...monthly);$("chart").innerHTML=monthly.map((v,i)=>'<div class="monthcol"><b>'+(v||"")+'</b><i style="height:'+Math.max(3,v/max*68)+'px"></i><small>'+["J","F","M","A","M","J","J","A","S","O","N","D"][i]+'</small></div>').join("");
+let usedMonths=monthTotals().filter(x=>x>0).length;$("homeUsedMonths").textContent=usedMonths;$("homeRemaining").textContent=remaining;
 let q=($("leaveSearch").value||"").toLowerCase(),filtered=rows.map((p,i)=>({p,i})).filter(({p})=>{let past=new Date(p[1]+"T23:59:59")<today,ok=filterMode==="all"||(filterMode==="past"&&past)||(filterMode==="upcoming"&&!past);return ok&&(fmt(p[0],true)+" "+fmt(p[1],true)).toLowerCase().includes(q)});$("list").innerHTML=filtered.length?filtered.map(({p,i})=>{let dt=new Date(p[0]+"T12:00:00");return '<button class="period" data-edit="'+i+'"><div class="datebadge"><b>'+dt.getDate()+'</b><small>'+dt.toLocaleDateString("en-GB",{month:"short"})+'</small></div><div class="periodmain"><b>'+fmt(p[0],true)+(p[0]===p[1]?"":" – "+fmt(p[1],true))+'</b><small>Tap to view or edit</small></div><span class="dayspill">'+days(...p)+' days</span></button>'}).join(""):'<div class="empty">No matching leave periods.</div>';document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openLeave(+b.dataset.edit));
 let pubs=HOLIDAYS[year]||[],schools=SCHOOL[year]||[];$("yeargrid").innerHTML=MONTHS.map((m,i)=>{let count=monthly[i],hc=pubs.filter(p=>+p[1].slice(5,7)===i+1).length,sc=schools.filter(p=>monthOverlap(p[1],p[2],i)).length;return '<button class="monthtile" type="button" data-month="'+i+'"><b>'+m+'</b><strong>'+count+' <small style="font-size:9px;font-weight:500">leave days</small></strong><small>'+hc+' public · '+sc+' school break</small><div class="mini-track"><i style="width:'+Math.min(100,count/Math.max(1,max)*100)+'%"></i></div><small class="monthhint">Tap for dates ↗</small></button>'}).join("");document.querySelectorAll("[data-month]").forEach(b=>b.onclick=()=>openMonth(+b.dataset.month));
 let best=rows.reduce((a,p)=>days(...p)>days(...a)?p:a,["",""]);$("tip").innerHTML=rows.length?'<b style="font-size:13px">Your biggest planned break</b><p style="font-size:11px;color:var(--muted);margin:6px 0 0">'+fmt(best[0],true)+' – '+fmt(best[1],true)+' uses '+days(...best)+' working leave days.</p>':'Add a leave period to see your planning insights.';
