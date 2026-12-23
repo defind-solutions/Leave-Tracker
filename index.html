@@ -181,6 +181,58 @@ body{background:#f8f9f6}
 #home .home-bottomline{display:flex;justify-content:space-between;gap:8px;margin:19px 2px;color:#8a95a4;font-size:8px;letter-spacing:1px}
 #home .home-bottomline b{font-size:9px;letter-spacing:0;color:#52627a}
 @media(max-width:420px){#home .homewelcome{padding:22px 2px 17px}#home .homewelcome h1{font-size:42px}#home .homebalance{padding:19px 17px 15px}#home .homebalance-main strong{font-size:68px}#home .home-ring{width:78px;height:78px}#home .home-metrics>div{padding:3px 7px}#home .home-metrics span{font-size:7px}#home .home-metrics b{font-size:23px}}
+
+/* OFFDAY signature motion-led home — fluid, editorial, not card-based */
+#home{padding-bottom:22px}
+#home .homewelcome{padding:28px 4px 24px;min-height:190px;position:relative;overflow:hidden;align-items:center}
+#home .homewelcome:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #dce6df;border-radius:50%;right:-76px;top:2px;box-shadow:0 0 0 22px #edf1eb,0 0 0 46px #f1f4ef;opacity:.9;animation:welcomeDrift 12s ease-in-out infinite alternate}
+#home .homewelcome>div{position:relative;z-index:1}
+#home .homewelcome h1{font-size:clamp(43px,10vw,62px);line-height:.91;letter-spacing:-3.8px;margin:15px 0 12px;max-width:310px}
+#home .homewelcome p{font-size:13px;letter-spacing:.1px}
+#home .home-yearmark{position:absolute;right:5px;top:16px;z-index:2;background:#ffffffb8;backdrop-filter:blur(12px);border-radius:30px;padding:8px 12px;font-size:10px}
+#home .homebalance{position:relative;overflow:hidden;border-radius:34px 34px 13px 34px;padding:25px 23px 19px;min-height:255px;background:radial-gradient(ellipse at 94% 5%,#47718a 0%,transparent 36%),radial-gradient(ellipse at 5% 110%,#176b67 0%,transparent 45%),linear-gradient(125deg,#0c1931,#1b3857 72%,#174b56);box-shadow:0 22px 42px #152b4526;isolation:isolate}
+#home .homebalance:before,#home .homebalance:after{content:"";position:absolute;z-index:-1;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+#home .homebalance:before{width:260px;height:260px;right:-110px;top:-170px;box-shadow:0 0 0 25px #ffffff08,0 0 0 52px #ffffff05;animation:orbitSlow 24s linear infinite}
+#home .homebalance:after{width:145px;height:145px;left:-95px;bottom:-105px;box-shadow:0 0 0 20px #ffffff06}
+#home .homebalance-top{font-size:9px;letter-spacing:2px}
+#home .home-live{border-radius:30px;padding:7px 10px;letter-spacing:1px}
+#home .homebalance-main{margin:22px 0 20px;align-items:center}
+#home .homebalance-main strong{font-size:clamp(82px,19vw,112px);letter-spacing:-8px;line-height:.82;text-shadow:0 4px 30px #c3ff6722}
+#home .homebalance-main span{font-size:12px;letter-spacing:.2px}
+#home .home-ring{width:104px;height:104px;background:conic-gradient(#c3ff67 var(--pct),#ffffff20 0);box-shadow:0 0 0 9px #ffffff08;animation:ringBreathe 4s ease-in-out infinite}
+#home .home-ring:before{inset:8px;background:#1b3857}
+#home .home-ring b{font-size:19px}
+#home .homebalance-track{height:4px;background:#ffffff20}
+#home .homebalance-track i{box-shadow:0 0 12px #c3ff6780;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+#home .homebalance-foot{font-size:10px}
+#home .home-metrics{margin:23px 2px 17px;padding:0 0 19px;border:0;position:relative}
+#home .home-metrics:after{content:"";height:1px;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(90deg,#dce5e8,transparent 95%)}
+#home .home-metrics>div{padding:2px 13px 3px 3px;gap:4px}
+#home .home-metrics>div+div{border:0;position:relative;padding-left:17px}
+#home .home-metrics>div+div:before{content:"";position:absolute;left:0;top:6px;bottom:5px;width:1px;background:#dce4e8}
+#home .home-metrics span{font-size:8px;letter-spacing:1.1px}
+#home .home-metrics b{font-size:31px;letter-spacing:-1.5px}
+#home .home-oil{margin:0 2px 29px;padding:12px 2px;background:transparent;border-radius:0;border-top:1px solid #e0e7e2;border-bottom:1px solid #e0e7e2}
+#home .home-oil-icon{width:39px;height:39px;border-radius:50%;background:#eaf4e4}
+#home .home-oil b{font-size:13px}
+#home .home-oil small{font-size:10px}
+#home .home-oil button{width:37px;height:37px;padding:0;font-size:21px;border-radius:50%;box-shadow:0 5px 13px #a9d95b42}
+#home .home-nexthead{margin:0 3px 12px;align-items:center}
+#home .home-nexthead h2{font-size:27px;letter-spacing:-1.3px}
+#home .home-nexthead button{font-size:11px}
+#home .home-next{border:0;padding:0 0 0 13px;position:relative}
+#home .home-next:before{content:"";position:absolute;left:0;top:10px;bottom:12px;width:2px;background:linear-gradient(#b8ed75,#dce9df);border-radius:4px}
+#home .home-next .nextcard{padding:10px 0 16px;animation:riseIn .5s ease both}
+#home .home-next .datebadge{border-radius:18px 18px 7px 18px;background:#e8f4df;width:59px;height:62px}
+#home .home-next .nexttext b{font-size:14px}
+#home .home-next .countdown{border-left:0;background:#f4eee8;border-radius:14px;padding:7px 10px}
+#home .home-bottomline{margin:18px 3px 0;padding-top:13px;border-top:1px solid #e5eae7}
+@keyframes welcomeDrift{from{transform:translate(0,0)}to{transform:translate(-13px,9px)}}
+@keyframes orbitSlow{to{transform:rotate(360deg)}}
+@keyframes ringBreathe{0%,100%{box-shadow:0 0 0 8px #ffffff07}50%{box-shadow:0 0 0 13px #ffffff10}}
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#home *{animation:none!important;transition:none!important}}
+@media(max-width:420px){#home .homewelcome{min-height:177px;padding:23px 3px 22px}#home .homewelcome h1{font-size:44px;letter-spacing:-3.2px}#home .homebalance{padding:22px 19px 18px;min-height:240px;border-radius:29px 29px 10px 29px}#home .homebalance-main strong{font-size:84px}#home .home-ring{width:91px;height:91px}#home .home-metrics b{font-size:27px}#home .home-nexthead h2{font-size:25px}}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="mark"><span>O</span><i></i></div><div><b>OFFDAY</b><small>Your leave, better planned.</small></div></div><div style="display:flex;align-items:center;gap:8px"><select id="yearSelect" aria-label="Planning year" style="width:auto;min-width:88px;margin:0;padding:9px 10px;border-radius:22px;font-weight:800;background:#fff;border:1px solid var(--line);color:var(--ink)"></select><button class="roundbtn" id="settings" aria-label="Settings">⚙</button></div></header>
 <main>
