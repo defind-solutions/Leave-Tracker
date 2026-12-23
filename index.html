@@ -1,150 +1,20 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027 Leave Dashboard · Brunei</title>
-<style>
-:root{--ink:#20332b;--muted:#718078;--green:#267a59;--green2:#dceee3;--line:#e5ece7;--paper:#fbfdfb;--blue:#dcebf2;--gold:#f5ead5;--red:#a64e4e}
-*{box-sizing:border-box}body{margin:0;background:#eef2ef;font:13px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);padding:10px}
-.app{width:min(560px,100%);margin:auto;background:var(--paper);border:1px solid #dce5de;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #173c2b1c}
-header{padding:17px 18px 14px;background:linear-gradient(125deg,#e4f1e8,#f7faf7);border-bottom:1px solid var(--line)}
-.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.eyebrow{font-size:10px;letter-spacing:1.4px;font-weight:800;color:var(--green)}h1{font-size:23px;line-height:1.1;margin:4px 0 0;letter-spacing:-.7px}.yearsub{font-size:11px;color:var(--muted)}.actions{display:flex;gap:6px}.iconbtn{border:1px solid #d7e3da;background:#fff;border-radius:9px;padding:7px 9px;cursor:pointer;color:#4d6658}
-main{padding:14px 16px 18px}.hero{display:grid;grid-template-columns:1fr 138px;gap:12px;align-items:stretch}.balance{background:#f0f6f1;border:1px solid #e0ebe2;border-radius:14px;padding:13px 14px}.balance small,.metric small{display:block;color:var(--muted);font-size:10px}.balance strong{display:block;color:var(--green);font-size:44px;line-height:1.1;letter-spacing:-2px}.balance .caption{font-size:11px;color:var(--muted)}.ringbox{background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px}
-.ring{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--used,84%),#e8eee9 0);position:relative}.ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}.ring b{z-index:1;font-size:19px}.ringbox small{font-size:10px;color:var(--muted);margin-top:5px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 10px}.metric strong{display:block;font-size:20px;line-height:1.1}.metric small{margin-top:3px}
-.next{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.next .label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.5px}.next strong{display:block;font-size:14px;margin-top:2px}.next span{font-size:11px;color:var(--muted)}.pill{border-radius:999px;background:var(--green2);color:var(--green);padding:5px 9px;font-size:10px;font-weight:700;white-space:nowrap}
-.section{margin-top:17px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sectionhead b{font-size:13px}.sectionhead span{font-size:10px;color:var(--muted)}
-.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.month{min-width:0;text-align:center}.track{height:58px;background:#f0f3f0;border-radius:6px;display:flex;align-items:end;overflow:hidden;position:relative}.track i{display:block;width:100%;background:linear-gradient(0deg,#287b5b,#83b99a);border-radius:5px 5px 0 0;min-height:2px}.month label{font-size:9px;color:var(--muted);display:block;margin-top:4px}.month em{font-style:normal;font-size:9px;font-weight:700;color:var(--green);display:block}
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;font-size:9px;color:var(--muted)}.dot{width:7px;height:7px;display:inline-block;border-radius:50%;margin-right:4px}
-.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin-top:17px}.tab{border:0;background:transparent;padding:8px 10px;color:var(--muted);font:600 11px inherit;cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:var(--green);border-color:var(--green)}
-.panel{display:none;padding-top:10px}.panel.active{display:block}.leave-list{display:grid;gap:7px}.leave{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 9px}.leave strong{font-size:12px;display:block}.leave small{color:var(--muted);font-size:10px}.days{font-size:12px;color:var(--green);font-weight:800;white-space:nowrap}.remove{border:0;background:transparent;color:#9ba79f;font-size:17px;cursor:pointer}
-.add{margin-top:8px;width:100%;border:1px dashed #a9c5b2;background:#f6faf7;color:var(--green);padding:9px;border-radius:9px;font-weight:700;cursor:pointer}
-.formrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.formrow label,.setting label{font-size:10px;color:var(--muted)}input{display:block;width:100%;padding:7px 8px;border:1px solid #dfe8e1;border-radius:8px;background:#fff;color:var(--ink);font:12px "Segoe UI",Arial;margin-top:4px}button.primary{margin-top:8px;background:var(--green);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
-.calendar-list{display:grid;grid-template-columns:1fr 1fr;gap:7px}.calendar-card{padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff}.calendar-card b{display:block;font-size:11px}.calendar-card span{font-size:10px;color:var(--muted)}.calendar-card.school{background:#f1f7fa;border-color:#e0edf2}.calendar-card.holiday{background:#fff8ec;border-color:#f1e6d2}
-.settings{display:grid;grid-template-columns:1fr 1fr;gap:9px}.setting{background:#fff;border:1px solid var(--line);padding:9px;border-radius:10px}
-.foot{font-size:9px;color:var(--muted);margin-top:12px;line-height:1.5}
-@media(max-width:420px){body{padding:4px}.hero{grid-template-columns:1fr 110px}.ring{width:76px;height:76px}.months{gap:2px}.track{height:45px}.month label{font-size:8px}.metrics{gap:5px}.metric{padding:8px}}
-</style>
-<meta name="theme-color" content="#267a59">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-\n</head>
-<body>
-<div class="app">
-<header><div class="headrow"><div><div class="eyebrow">PERSONAL LEAVE DASHBOARD</div><h1>2027 <span class="yearsub">· BRUNEI DARUSSALAM</span></h1></div><div class="actions"><button class="iconbtn" id="installApp" title="Install app" hidden>＋ Install</button><button class="iconbtn" id="reset" title="Reset plan">↺</button></div></div></header>
-<main>
- <div class="hero">
-  <div class="balance"><small>LEAVE BALANCE AFTER PLAN</small><strong id="remaining">4</strong><div class="caption">days remaining from your allowance</div></div>
-  <div class="ringbox"><div class="ring" id="ring"><b id="usedPct">84%</b></div><small>allowance planned</small></div>
- </div>
- <div class="metrics">
-  <div class="metric"><strong id="planned">21</strong><small>Planned days</small></div>
-  <div class="metric"><strong id="available">25</strong><small>Total available</small></div>
-  <div class="metric"><strong id="periodCount">7</strong><small>Leave periods</small></div>
- </div>
- <div class="next"><div><div class="label">NEXT PLANNED LEAVE</div><strong id="nextDate">4–6 Jan 2027</strong><span id="nextDetail">2 working days · in 12 days</span></div><div class="pill" id="nextTag">UPCOMING</div></div>
- <section class="section"><div class="sectionhead"><b>Leave throughout the year</b><span>Days by month</span></div><div class="months" id="months"></div><div class="legend"><span><i class="dot" style="background:#287b5b"></i>Planned leave days</span><span><i class="dot" style="background:#dcebf2"></i>School breaks listed below</span></div></section>
- <div class="tabs">
-  <button class="tab active" data-tab="plan">My leave plan</button>
-  <button class="tab" data-tab="calendar">Brunei calendar</button>
-  <button class="tab" data-tab="settings">Allowance</button>
- </div>
- <section class="panel active" id="panel-plan">
-  <div class="sectionhead"><b>Planned leave dates</b><span>Tap dates to edit</span></div>
-  <div class="leave-list" id="leaveList"></div>
-  <button class="add" id="add">＋ Add leave period</button>
-  <div id="editor" hidden>
-   <div class="formrow"><label>Start date<input type="date" id="startDate"></label><label>End date<input type="date" id="endDate"></label></div>
-   <button class="primary" id="savePeriod">Save leave period</button>
-   <button class="iconbtn" id="cancelEdit">Cancel</button>
-  </div>
- </section>
- <section class="panel" id="panel-calendar">
-  <div class="sectionhead"><b>School holidays</b><span>2027 reference calendar</span></div>
-  <div class="calendar-list" id="schoolList"></div>
-  <div class="sectionhead" style="margin-top:14px"><b>Public holidays affecting the year</b><span>PMO circular</span></div>
-  <div class="calendar-list" id="holidayList"></div>
-  <div class="foot">Islamic dates are subject to official confirmation and moon sighting. School-break dates are shown for family planning and do not reduce annual leave.</div>
- </section>
- <section class="panel" id="panel-settings">
-  <div class="sectionhead"><b>Leave entitlement</b><span>Editable</span></div>
-  <div class="settings">
-   <div class="setting"><label>2026 carry-forward (days)<input type="number" id="carry" min="0" step=".5" value="4"></label></div>
-   <div class="setting"><label>2027 annual entitlement (days)<input type="number" id="entitlement" min="0" step=".5" value="21"></label></div>
-  </div>
-  <div class="foot">Working week: Monday to Friday. Saturdays, Sundays and Brunei public holidays are excluded from leave deduction. Your 2027 entitlement is currently set to 21 days as the working assumption.</div>
- </section>
- <div class="foot">Your edits are saved in this browser on this device. School breaks are informational only. Public holiday dates may be amended by the authorities.</div>
-</main></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#267a59"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><title>2027 Leave Dashboard · Brunei</title><style>
+:root{--g:#267a59;--ink:#20332b;--muted:#718078;--line:#e4ebe6}*{box-sizing:border-box}body{margin:0;padding:18px;background:#f1f5f2;color:var(--ink);font:14px "Segoe UI",Arial}.wrap{max-width:1000px;margin:auto}.head,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}.head{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#e4f1e8,#fff)}.eyebrow{font-size:10px;font-weight:bold;letter-spacing:1.4px;color:var(--g)}h1{margin:4px 0;font-size:25px}.muted,.label{font-size:11px;color:var(--muted)}.btn{border:1px solid #d9e4dc;border-radius:9px;background:#fff;color:var(--g);padding:8px 12px;font-weight:bold;cursor:pointer}.stats{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:10px;margin-top:12px}.hero{background:#eff6f0}.hero strong{font-size:46px;color:var(--g)}.num{font-size:27px;font-weight:800}.progress{height:8px;background:#e8eee9;border-radius:8px;overflow:hidden}.progress i{display:block;height:100%;background:var(--g)}.next{margin-top:12px;display:flex;justify-content:space-between;align-items:center}.chart{display:flex;align-items:end;gap:8px;height:110px;margin-top:10px}.bar{flex:1;text-align:center}.bar i{display:block;background:linear-gradient(#8fc3a3,#267a59);border-radius:5px 5px 0 0;min-height:2px}.bar small{font-size:10px;color:var(--muted)}.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-top:15px}.tab{padding:10px;border:0;background:none;color:var(--muted);cursor:pointer}.tab.active{color:var(--g);border-bottom:2px solid var(--g)}.panel{display:none;padding-top:14px}.panel.active{display:block}.period{display:grid;grid-template-columns:1fr auto auto auto;gap:9px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;margin:7px 0;background:white}.period small{display:block;color:var(--muted);font-size:10px}.days{color:var(--g);font-weight:bold}.remove{border:0;background:none;color:#a55;font-size:18px;cursor:pointer}.form{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:12px 0}label{font-size:11px;color:var(--muted)}input{display:block;margin-top:4px;padding:8px;border:1px solid #dce6df;border-radius:8px}.holidaygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.holiday{padding:9px;border:1px solid #eee2cd;background:#fff8ed;border-radius:10px}.school{background:#f0f7fa;border-color:#deebf0}.holiday b{display:block;font-size:12px}.holiday span,.foot{font-size:10px;color:var(--muted)}@media(max-width:650px){body{padding:8px}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-column:span 2}.period{grid-template-columns:1fr auto auto}.holidaygrid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap"><header class="head"><div><div class="eyebrow">PERSONAL LEAVE DASHBOARD</div><h1>2027 · BRUNEI DARUSSALAM</h1><div class="muted">Monday–Friday workweek · auto-saved on this device</div></div><button class="btn" id="install" hidden>＋ Install app</button></header>
+<section class="stats"><div class="card hero"><div class="label">DAYS REMAINING</div><strong id="remaining">4</strong><div class="muted">after planned leave</div><div class="progress"><i id="progress" style="width:84%"></i></div></div><div class="card"><div class="label">PLANNED DAYS</div><div class="num" id="planned">21</div></div><div class="card"><div class="label">AVAILABLE</div><div class="num" id="available">25</div></div><div class="card"><div class="label">LEAVE PERIODS</div><div class="num" id="count">7</div></div></section>
+<div class="card next"><div><div class="label">NEXT PLANNED LEAVE</div><b id="next"></b><div class="muted" id="nextInfo"></div></div><span class="btn">UPCOMING</span></div><section class="card" style="margin-top:12px"><b>Leave throughout the year</b><div class="chart" id="chart"></div></section>
+<nav class="tabs"><button class="tab active" data-tab="plan">My leave plan</button><button class="tab" data-tab="calendar">Brunei calendar</button><button class="tab" data-tab="allowance">Allowance</button></nav>
+<section class="panel active" id="plan"><b>Planned leave dates</b><div id="list"></div><div class="form"><label>Start date<input type="date" id="start"></label><label>End date<input type="date" id="end"></label><button class="btn" id="add">＋ Add leave period</button><button class="btn" id="restore">Restore original plan</button></div></section>
+<section class="panel" id="calendar"><h3>School holidays · 2027</h3><div class="holidaygrid" id="schools"></div><h3>Public holidays · 2027</h3><div class="holidaygrid" id="holidays"></div><p class="foot">School breaks are informational only. Islamic dates are subject to official confirmation and moon sighting; verify with the latest Brunei government circular.</p></section>
+<section class="panel" id="allowance"><h3>Leave entitlement</h3><div class="form"><label>2026 carry-forward<input type="number" min="0" step=".5" id="carry"></label><label>2027 annual entitlement<input type="number" min="0" step=".5" id="ent"></label></div><p class="foot">2027 entitlement is set to 21 days as a working assumption.</p></section><p class="foot">Leave details stay in this browser and are not uploaded to GitHub.</p></div>
 <script>
-const holidays=[
- ['New Year holiday','2027-01-01'],['Substitute New Year','2027-01-02'],["Isra' Mi'raj",'2027-01-06'],['Chinese New Year','2027-02-06'],['First day of Ramadan','2027-02-08'],['National Day','2027-02-23'],['Nuzul Al-Quran','2027-02-24'],['Hari Raya Aidilfitri','2027-03-10'],['Hari Raya Aidilfitri','2027-03-11'],['Substitute holiday','2027-03-13'],['Hari Raya Aidiladha','2027-05-17'],['Royal Brunei Armed Forces Day','2027-05-31'],['Substitute Awal Muharram','2027-06-07'],["Sultan's Birthday",'2027-07-15'],['Substitute Maulidur Rasul','2027-08-16'],['Christmas Day','2027-12-25'],["Substitute Isra' Mi'raj",'2027-12-27']
-];
-const school=[['Term 1 break','25 Feb – 14 Mar'],['Term 2 break','30 May – 7 Jun'],['Term 3 break','8 Aug – 22 Aug'],['Year-end break','1 Dec – 31 Dec']];
-const original=[['2027-01-04','2027-01-06'],['2027-02-01','2027-02-04'],['2027-06-22','2027-06-23'],['2027-08-13','2027-08-16'],['2027-11-19','2027-11-19'],['2027-11-26','2027-12-05'],['2027-12-24','2027-12-31']];
-let periods=JSON.parse(localStorage.getItem('leave2027-periods')||'null')||original.map(x=>[...x]);
-let carry=Number(localStorage.getItem('leave2027-carry')??4),ent=Number(localStorage.getItem('leave2027-ent')??21),editing=-1;
-const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
-const holSet=new Set(holidays.map(x=>x[1]));
-function dateKey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-function countDays(a,b){if(!a||!b||b<a)return 0;let n=0,d=new Date(a+'T12:00:00'),end=new Date(b+'T12:00:00');while(d<=end){if(![0,6].includes(d.getDay())&&!holSet.has(dateKey(d)))n++;d.setDate(d.getDate()+1)}return n}
-function fmt(s,year=false){if(!s)return 'Choose date';return new Date(s+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',...(year?{year:'numeric'}:{})})}
-function dayDiff(s){let now=new Date();now.setHours(0,0,0,0);return Math.ceil((new Date(s+'T00:00:00')-now)/86400000)}
-function monthData(){let a=Array(12).fill(0);periods.forEach(([s,e])=>{if(!s||!e||e<s)return;let d=new Date(s+'T12:00:00'),end=new Date(e+'T12:00:00');while(d<=end){if(![0,6].includes(d.getDay())&&!holSet.has(dateKey(d)))a[d.getMonth()]++;d.setDate(d.getDate()+1)}});return a}
-function save(){localStorage.setItem('leave2027-periods',JSON.stringify(periods));localStorage.setItem('leave2027-carry',carry);localStorage.setItem('leave2027-ent',ent)}
-function render(){
- const total=periods.reduce((n,p)=>n+countDays(p[0],p[1]),0),available=carry+ent,remaining=available-total,pct=available?Math.round(total/available*100):0;
- $('remaining').textContent=remaining;$('planned').textContent=total;$('available').textContent=available;$('periodCount').textContent=periods.length;$('usedPct').textContent=pct+'%';$('ring').style.setProperty('--used',Math.min(100,pct)+'%');
- const future=periods.filter(p=>p[0]&&p[0]>='2026-12-23').sort((a,b)=>a[0].localeCompare(b[0]))[0];
- $('nextDate').textContent=future?fmt(future[0])+(future[0]===future[1]?'':' – '+fmt(future[1])):'No upcoming leave';
- $('nextDetail').textContent=future?countDays(...future)+' working days · '+(dayDiff(future[0])>=0?`in ${dayDiff(future[0])} days`:'started'):'Add a leave period to plan ahead';
- $('nextTag').textContent=future?'UPCOMING':'CLEAR';
- const md=monthData(),max=Math.max(1,...md);$('months').innerHTML=md.map((v,i)=>`<div class="month"><div class="track"><i style="height:${v?Math.max(8,v/max*100):0}%"></i></div><label>${['J','F','M','A','M','J','J','A','S','O','N','D'][i]}</label><em>${v||''}</em></div>`).join('');
- $('leaveList').innerHTML=periods.map((p,i)=>`<div class="leave"><div><strong>${fmt(p[0])}${p[0]===p[1]?'':' – '+fmt(p[1])}</strong><small>${countDays(...p)} working days · ${p[0]&&p[1]?schoolOverlap(p[0],p[1]):'Select dates'}</small></div><button class="iconbtn" data-edit="${i}">Edit</button><span class="days">${countDays(...p)}d</span><button class="remove" data-del="${i}" title="Remove">×</button></div>`).join('');
- document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(+b.dataset.edit));document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{periods.splice(+b.dataset.del,1);save();render()});
- $('schoolList').innerHTML=school.map(([a,b])=>`<div class="calendar-card school"><b>${a}</b><span>${b}</span></div>`).join('');
- $('holidayList').innerHTML=holidays.map(([a,b])=>`<div class="calendar-card holiday"><b>${a}</b><span>${fmt(b,true)}</span></div>`).join('');
- $('carry').value=carry;$('entitlement').value=ent;
-}
-function schoolOverlap(a,b){const s=new Date(a+'T12:00:00'),e=new Date(b+'T12:00:00');for(const [name,range] of school){const [st,en]=range.split(' – ');const y='2027-';const parse=t=>{let [d,m]=t.split(' ');return new Date(`${y}${({Jan:'01',Feb:'02',Mar:'03',Apr:'04',May:'05',Jun:'06',Jul:'07',Aug:'08',Sep:'09',Oct:'10',Nov:'11',Dec:'12'})[m]}-${pad(+d)}T12:00:00`)};if(s<=parse(en)&&e>=parse(st))return 'overlaps school break'}return 'outside school breaks'}
-function openEditor(i){editing=i;let p=i<0?['','']:periods[i];$('startDate').value=p[0];$('endDate').value=p[1];$('editor').hidden=false;$('startDate').focus()}
-$('add').onclick=()=>openEditor(-1);$('cancelEdit').onclick=()=>$('editor').hidden=true;
-$('savePeriod').onclick=()=>{let s=$('startDate').value,e=$('endDate').value;if(!s||!e||e<s){alert('Please enter a valid start and end date.');return}if(editing<0)periods.push([s,e]);else periods[editing]=[s,e];periods.sort((a,b)=>a[0].localeCompare(b[0]));$('editor').hidden=true;save();render()};
-$('carry').onchange=e=>{carry=Math.max(0,Number(e.target.value)||0);save();render()};$('entitlement').onchange=e=>{ent=Math.max(0,Number(e.target.value)||0);save();render()};
-$('reset').onclick=()=>{if(confirm('Restore the original leave plan and balances?')){periods=original.map(x=>[...x]);carry=4;ent=21;save();render()}};
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='panel-'+b.dataset.tab))});
-render();
-
-// Progressive Web App: install prompt + offline service worker.
-let deferredInstallPrompt = null;
-const installButton = document.getElementById('installApp');
-window.addEventListener('beforeinstallprompt', (event) => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  if (installButton) installButton.hidden = false;
-});
-if (installButton) {
-  installButton.addEventListener('click', async () => {
-    if (!deferredInstallPrompt) {
-      alert('To install: open the browser menu and choose Install 2027 Leave Dashboard (or Install app).');
-      return;
-    }
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    installButton.hidden = true;
-  });
-}
-window.addEventListener('appinstalled', () => {
-  if (installButton) installButton.hidden = true;
-});
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline support registration failed:', err));
-  });
-}
-\n</script></body></html>
+const DEFAULT=[["2027-01-04","2027-01-06"],["2027-02-01","2027-02-04"],["2027-06-22","2027-06-23"],["2027-08-13","2027-08-16"],["2027-11-19","2027-11-19"],["2027-11-26","2027-12-05"],["2027-12-24","2027-12-31"]];
+const PH=[["New Year's Day","2027-01-01"],["Substitute New Year","2027-01-02"],["Isra' Mi'raj","2027-01-06"],["Chinese New Year","2027-02-06"],["First day of Ramadan*","2027-02-08"],["National Day","2027-02-23"],["Nuzul Al-Quran*","2027-02-24"],["Hari Raya Aidilfitri*","2027-03-10"],["Hari Raya Aidilfitri*","2027-03-11"],["Substitute Hari Raya","2027-03-13"],["Hari Raya Aidiladha*","2027-05-17"],["Armed Forces Day","2027-05-31"],["Substitute Awal Muharram*","2027-06-07"],["Sultan's Birthday","2027-07-15"],["Substitute Maulidur Rasul*","2027-08-16"],["Christmas Day","2027-12-25"],["Substitute Isra' Mi'raj","2027-12-27"]];
+const SH=[["Term 1 break","25 Feb – 14 Mar"],["Term 2 break","30 May – 7 Jun"],["Term 3 break","8 Aug – 22 Aug"],["Year-end break","1 Dec – 31 Dec"]];
+const $=x=>document.getElementById(x),hs=new Set(PH.map(x=>x[1]));let stored;try{stored=JSON.parse(localStorage.getItem("leaveRows2027")||"null")}catch(e){}let rows=Array.isArray(stored)&&stored.length?stored:DEFAULT.map(x=>[...x]),carry=+(localStorage.getItem("leaveCarry2027")??4),ent=+(localStorage.getItem("leaveEnt2027")??21),editing=-1;
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}function days(a,b){if(!a||!b||b<a)return 0;let n=0,d=new Date(a+"T12:00:00"),e=new Date(b+"T12:00:00");while(d<=e){if(d.getDay()!=0&&d.getDay()!=6&&!hs.has(key(d)))n++;d.setDate(d.getDate()+1)}return n}function fmt(s){return new Date(s+"T12:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}function save(){localStorage.setItem("leaveRows2027",JSON.stringify(rows));localStorage.setItem("leaveCarry2027",carry);localStorage.setItem("leaveEnt2027",ent)}
+function render(){let total=rows.reduce((n,p)=>n+days(...p),0),avail=carry+ent,pct=avail?Math.round(total/avail*100):0;$("remaining").textContent=avail-total;$("planned").textContent=total;$("available").textContent=avail;$("count").textContent=rows.length;$("progress").style.width=Math.min(100,pct)+"%";let today=new Date();today.setHours(0,0,0,0);let nx=rows.filter(p=>p[0]).sort((a,b)=>a[0].localeCompare(b[0])).find(p=>new Date(p[1]+"T23:59:59")>=today);$("next").textContent=nx?fmt(nx[0])+(nx[0]===nx[1]?"":" – "+fmt(nx[1])):"No upcoming leave";$("nextInfo").textContent=nx?days(...nx)+" working days":"Add a leave period";
+$("list").innerHTML=rows.map((p,i)=>'<div class="period"><div><b>'+fmt(p[0])+(p[0]===p[1]?"":" – "+fmt(p[1]))+'</b><small>Mon–Fri excluding public holidays</small></div><b class="days">'+days(...p)+' days</b><button class="btn" data-edit="'+i+'">Edit</button><button class="remove" data-del="'+i+'">×</button></div>').join("");document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{editing=+b.dataset.edit;$("start").value=rows[editing][0];$("end").value=rows[editing][1];$("add").textContent="Save changes"});document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.del,1);save();render()});let m=Array(12).fill(0);rows.forEach(p=>{let d=new Date(p[0]+"T12:00:00"),e=new Date(p[1]+"T12:00:00");while(d<=e){if(d.getDay()!=0&&d.getDay()!=6&&!hs.has(key(d)))m[d.getMonth()]++;d.setDate(d.getDate()+1)}});let max=Math.max(1,...m);$("chart").innerHTML=m.map((v,i)=>'<div class="bar"><b style="font-size:10px;color:var(--g)">'+(v||"")+'</b><i style="height:'+Math.max(3,v/max*70)+'px"></i><small>'+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][i]+'</small></div>').join("");$("carry").value=carry;$("ent").value=ent}
+$("add").onclick=()=>{let s=$("start").value,e=$("end").value;if(!s||!e||e<s){alert("Select valid dates.");return}if(editing>=0){rows[editing]=[s,e];editing=-1}else rows.push([s,e]);rows.sort((a,b)=>a[0].localeCompare(b[0]));$("start").value=$("end").value="";$("add").textContent="＋ Add leave period";save();render()};$("restore").onclick=()=>{if(confirm("Restore the original seven periods?")){rows=DEFAULT.map(x=>[...x]);save();render()}};$("carry").onchange=e=>{carry=Math.max(0,+e.target.value||0);save();render()};$("ent").onchange=e=>{ent=Math.max(0,+e.target.value||0);save();render()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))});$("schools").innerHTML=SH.map(x=>'<div class="holiday school"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");$("holidays").innerHTML=PH.map(x=>'<div class="holiday"><b>'+x[0]+'</b><span>'+fmt(x[1])+'</span></div>').join("");let ip;$("install").onclick=async()=>{if(ip){ip.prompt();await ip.userChoice;ip=null;$("install").hidden=true}else alert("Use browser menu > Install app")};addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e;$("install").hidden=false});if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));render();
+</script></body></html>
