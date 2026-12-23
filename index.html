@@ -192,10 +192,15 @@ const SCHOOL={2027:[["Term 1 break","2027-02-25","2027-03-14"],["Term 2 break","
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"],$=id=>document.getElementById(id);
 const legacyRows=(()=>{try{return JSON.parse(localStorage.getItem("leaveRows2027")||"null")}catch(e){return null}})();
 let db={};try{db=JSON.parse(localStorage.getItem("offdayYears")||"{}")}catch(e){}
-if(!db[2027])db[2027]={rows:Array.isArray(legacyRows)?legacyRows:[],carry:+(localStorage.getItem("leaveCarry2027")??0),ent:+(localStorage.getItem("leaveEnt2027")??21),oil:[],workdays:[1,2,3,4,5],holidayRegion:"BN"};else if(!db[2027].holidayRegion||db[2027].holidayRegion==="none")db[2027].holidayRegion="BN";
+if(!db[2027])db[2027]={rows:Array.isArray(legacyRows)?legacyRows:[],carry:+(localStorage.getItem("leaveCarry2027")??4),ent:+(localStorage.getItem("leaveEnt2027")??21),oil:[],workdays:[1,2,3,4,5],holidayRegion:"BN"};else if(!db[2027].holidayRegion||db[2027].holidayRegion==="none")db[2027].holidayRegion="BN";
+/* One-time recovery for established installations whose starter dates were lost by the setup migration. Never overwrite a non-empty personal plan. */
+const starterRecoveryKey="offday2027StarterRecoveryV1";
+if(!localStorage.getItem(starterRecoveryKey)&&(!Array.isArray(db[2027].rows)||db[2027].rows.length===0)){db[2027].rows=DEFAULT.map(p=>[p[0],p[1]]);db[2027].carry=Number.isFinite(+db[2027].carry)?+db[2027].carry:4;db[2027].ent=Number.isFinite(+db[2027].ent)?+db[2027].ent:21;db[2027].workdays=Array.isArray(db[2027].workdays)&&db[2027].workdays.length?db[2027].workdays:[1,2,3,4,5];db[2027].holidayRegion="BN";localStorage.setItem(starterRecoveryKey,"yes");localStorage.setItem("offdaySetupComplete","yes");}
 let year=2027,editing=-1,oilEditing=-1,calMode="public",filterMode="all";
 function data(){if(!db[year])db[year]={rows:[],carry:0,ent:21,oil:[],workdays:[1,2,3,4,5],holidayRegion:"BN"};let d=db[year];d.rows=d.rows||[];d.oil=d.oil||[];d.workdays=d.workdays||[1,2,3,4,5];d.holidayRegion=d.holidayRegion||"none";return d}
 function persist(){localStorage.setItem("offdayYears",JSON.stringify(db));localStorage.setItem("leaveRows2027",JSON.stringify(db[2027].rows));localStorage.setItem("leaveCarry2027",db[2027].carry);localStorage.setItem("leaveEnt2027",db[2027].ent)}
+/* Keep the legacy 2027 store and the multi-year store in sync after one-time recovery. */
+if(localStorage.getItem(starterRecoveryKey)==="yes"){localStorage.setItem("offdayYears",JSON.stringify(db));localStorage.setItem("leaveRows2027",JSON.stringify(db[2027].rows));localStorage.setItem("leaveCarry2027",db[2027].carry);localStorage.setItem("leaveEnt2027",db[2027].ent)}
 function holidaySet(y=year){return new Set(data().holidayRegion==="BN"?(HOLIDAYS[y]||[]).map(x=>x[1]):[])}
 function isWorkday(d,y=year){return data().workdays.includes(d.getDay())&&!holidaySet(y).has(key(d))}
 function readWeekdays(id){return [...document.querySelectorAll("#"+id+" input:checked")].map(x=>+x.value)}
